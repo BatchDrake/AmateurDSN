@@ -29,26 +29,27 @@ SUSCAN_PLUGIN("AmateurDSN", "AmateurDSN Toolkit");
 SUSCAN_PLUGIN_VERSION(0, 1, 0);
 SUSCAN_PLUGIN_API_VERSION(0, 3, 0);
 
-bool
-plugin_load(Suscan::Plugin *plugin)
+SUSCAN_PLUGIN_ENTRY(suscanPlugin)
 {
-  Suscan::Singleton *sus = Suscan::Singleton::get_instance();
+  IF_LOADED_FROM_SIGDIGGER(plugin, suscanPlugin) {
+    Suscan::Singleton *sus = Suscan::Singleton::get_instance();
 
-  if (!sus->registerToolWidgetFactory(
-        new SigDigger::SNRToolFactory(plugin)))
-    return false;
+    if (!sus->registerToolWidgetFactory(
+          new SigDigger::SNRToolFactory(plugin)))
+      return false;
 
-  if (!sus->registerToolWidgetFactory(
-        new SigDigger::DopplerToolFactory(plugin)))
-    return false;
+    if (!sus->registerToolWidgetFactory(
+          new SigDigger::DopplerToolFactory(plugin)))
+      return false;
 
-  if (!sus->registerToolWidgetFactory(
-        new SigDigger::DriftToolFactory(plugin)))
-    return false;
+    if (!sus->registerToolWidgetFactory(
+          new SigDigger::DriftToolFactory(plugin)))
+      return false;
 
-  if (!sus->registerToolWidgetFactory(
-        new SigDigger::ExternalToolFactory(plugin)))
-    return false;
+    if (!sus->registerToolWidgetFactory(
+          new SigDigger::ExternalToolFactory(plugin)))
+      return false;
 
-  return true;
+    return true;
+  }
 }
